@@ -2,14 +2,16 @@
 This repo contains the code for the preprocessing, experiment and evaluation of models for the dialectometry distances project.
 
 ## Data Preprocessing
-- `dataset_split.py` takes as input the `ud-treebanks-v2.17` and resamples it. The languages that are selected are those that contain
-more than 320 sentences of 8 or more words. The split performed holds 200 sentences as the train set, 20 sentences as the dev set and 100 sentences
-as the test set. From originally 339 treebanks, 231 treebanks meet this requirement. The newly sampled datasets are saved at `ud-treebanks-v2.17-samples`.
+- `treebank_analysis.ipynb` checks the size of the sentences in the `ud-treebanks-v2.18` so that we can make an informed decision about the sentence lengths we want to keep for our training, validation and test sets.
 
-- `romanize_files.py` takes as input `ud-treebanks-v2.17-samples` and romanizes the text. The files are stored in
-`ud-treebanks-v2.17-samples-romanized`.
+- `dataset_split.py` takes as input the `ud-treebanks-v2.18` and resamples it. The treebanks that are selected are those that contain
+at least 320 sentences of 9 to 30 words. The split performed holds 200 sentences as the train set, 20 sentences as the dev set and 100 sentences
+as the test set. From originally 353 treebanks, 231 treebanks meet this requirement. The newly sampled datasets are saved at `ud-treebanks-v2.18-samples`.
 
-- `postprocess.py` takes as input the `ud-treebanks-v2.17-samples-romanized` and creates a new folder, `ud-treebanks-v2.17-samples-romanized-clean` that replaces empty tokens in the form and lemma column of the conllu with _
+- `romanize_files.py` takes as input `ud-treebanks-v2.18-samples` and romanizes the text. The files are stored in
+`ud-treebanks-v2.18-samples-romanized`.
+
+- `postprocess.py` takes as input the `ud-treebanks-v2.18-samples-romanized` and creates a new folder, `ud-treebanks-v2.18-samples-romanized-clean` that replaces empty tokens in the form and lemma column of the conllu with _
 
 - `romanize_arabic.py` is an alternative way to romanize the Arabic language using the Translit from the Misc column instead of uroman.
 
@@ -25,7 +27,7 @@ and then we manually added the `UD_Japanese-PUDLUW`
 - `stanza_bert.ipynb` is used to train Stanza models using multilingual word embeddings.
 - `stanza_fastttext.ipynb` is used to train Stanza models using FastText embeddings.
 - `stanza_no_embeds.ipynb` is used to train Stanza models without any embeddings.
-All these experiments create a `parsed_data` containing the output of a model on a particular language and `test_data` which contains the gold test data.
+All these experiments create a `parsed_data` folder containing the output of a model on a particular language and `test_data` which contains the gold test data.
 
 Example:
 ```

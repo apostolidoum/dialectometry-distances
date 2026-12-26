@@ -2,6 +2,7 @@ ud-treebanks-v2.17
 ud-treebanks-v2.18
 .DS_Store
 ud-treebanks-v2.17-samples
+ud-treebanks-v2.18-samples
 __pycache__
 stanza-train
 saved_models
@@ -11,7 +12,9 @@ data
 test_data/
 parsed_data/
 ud-treebanks-v2.17-samples-romanized
+ud-treebanks-v2.18-samples-romanized
 ud-treebanks-v2.17-samples-romanized-clean/
+ud-treebanks-v2.18-samples-romanized-clean/
 UD_Arabic-PADTROM/
 stanza-train/
 tools/
@@ -26,3 +29,4 @@ pud-treebanks/
 pud-split/
 pud-split-romanized/
 pud-split-romanized-clean/
+validation_report.txt

@@ -24,15 +24,18 @@ def read_and_combine_files(file_paths: List[Path]) -> List[conllu.TokenList]:
 
 
 def filter_by_word_count(
-    sentences: List[conllu.TokenList], min_words: int = 8
+    sentences: List[conllu.TokenList],
+    min_words: int = 8,
+    max_words: int | None = 30,
 ) -> List[conllu.TokenList]:
-    """Filters sentences, keeping only those with strictly more than `min_words`."""
+    """Filters sentences with > `min_words` and (if set) <= `max_words` tokens."""
+
     valid_sentences = []
 
     for sent in sentences:
         # Count only standard integer IDs (ignore multi-word/empty node decimals)
         word_count = sum(1 for token in sent if isinstance(token["id"], int))
-        if word_count > min_words:
+        if word_count > min_words and (max_words is None or word_count <= max_words):
             valid_sentences.append(sent)
 
     return valid_sentences
@@ -104,7 +107,12 @@ def extract_text_with_conllu(conllu_path: Path, output_path: Path):
 
 
 def create_custom_dataset(
-    test_path: Path, dest_dir: Path, train_path: Path = None, dev_path: Path = None
+    test_path: Path,
+    dest_dir: Path,
+    train_path: Path,
+    dev_path: Path,
+    min_words: int = 8,
+    max_words: int | None = 30,
 ):
     """Orchestrates the pipeline to read, filter, sample, re-index, and save the dataset."""
 
@@ -112,8 +120,10 @@ def create_custom_dataset(
     all_sentences = read_and_combine_files([train_path, dev_path, test_path])
     print(f"-> Combined {len(all_sentences)} total sentences.")
 
-    print("Step 2: Filtering sentences ( > 8 words )...")
-    valid_sentences = filter_by_word_count(all_sentences, min_words=8)
+    print("Step 2: Filtering sentences")
+    valid_sentences = filter_by_word_count(
+        all_sentences, min_words=min_words, max_words=max_words
+    )
     print(f"-> Found {len(valid_sentences)} valid sentences.")
 
     print("Step 3: Sampling dataset splits...")
@@ -151,9 +161,12 @@ def create_custom_dataset(
 
 
 if __name__ == "__main__":
-    TREEBANKS_PATH = Path("ud-treebanks-v2.17")
-    SAMPLE_TREEBANK_PATH = Path("ud-treebanks-v2.17-samples")
+    TREEBANKS_PATH = Path("ud-treebanks-v2.18")
+    SAMPLE_TREEBANK_PATH = Path("ud-treebanks-v2.18-samples")
     os.makedirs(SAMPLE_TREEBANK_PATH, exist_ok=True)
+
+    MIN_WORDS = 8
+    MAX_WORDS = 30  # set to None for no upper limit
 
     UD_PATHS = [
         entry.name
@@ -162,26 +175,28 @@ if __name__ == "__main__":
     ]
     exceptions = []
     for UD_PATH in UD_PATHS:
-        language_code = LANGUAGE_CODES[UD_PATH.split("-")[0]]
-        extra_arguments = UD_PATH.split("-")[1]
-        prefix = "_".join([language_code, extra_arguments.lower()])
-
-        train_path = TREEBANKS_PATH / f"{UD_PATH}" / f"{prefix}-ud-train.conllu"
-        dev_path = TREEBANKS_PATH / f"{UD_PATH}" / f"{prefix}-ud-dev.conllu"
-        test_path = TREEBANKS_PATH / f"{UD_PATH}" / f"{prefix}-ud-test.conllu"
-
         try:
+            language_code = LANGUAGE_CODES[UD_PATH.split("-")[0]]
+            extra_arguments = UD_PATH.split("-")[1]
+            prefix = "_".join([language_code, extra_arguments.lower()])
+
+            train_path = TREEBANKS_PATH / f"{UD_PATH}" / f"{prefix}-ud-train.conllu"
+            dev_path = TREEBANKS_PATH / f"{UD_PATH}" / f"{prefix}-ud-dev.conllu"
+            test_path = TREEBANKS_PATH / f"{UD_PATH}" / f"{prefix}-ud-test.conllu"
+
             create_custom_dataset(
                 train_path=train_path,
                 dev_path=dev_path,
                 test_path=test_path,
                 dest_dir=SAMPLE_TREEBANK_PATH / f"{UD_PATH}",
+                min_words=MIN_WORDS,
+                max_words=MAX_WORDS,
             )
         except Exception as e:
             print(e)
             exceptions.append(f"{UD_PATH}: {e}")
 
-    print("Exceptions while runing the code: ")
+    print("Exceptions while running the code: ")
     for exception in exceptions:
         print(exception)
-    print(f"a total of {len(exceptions)} languages")
+    print(f"a total of {len(exceptions)} treebanks")
