@@ -5,8 +5,8 @@ import uroman as ur
 if __name__ == "__main__":
     uroman = ur.Uroman()
 
-    TREEBANKS_PATH = "ud-treebanks-v2.18-samples"
-    TARGET_TREEBANKS_PATH = "ud-treebanks-v2.18-samples-romanized"
+    TREEBANKS_PATH = "ud-treebanks-v2.19-samples"
+    TARGET_TREEBANKS_PATH = "ud-treebanks-v2.19-samples-romanized"
 
     # TREEBANKS_PATH = "pud-split"
     # TARGET_TREEBANKS_PATH = "pud-split-romanized"

@@ -34,7 +34,11 @@ def filter_by_word_count(
 
     for sent in sentences:
         # Count only standard integer IDs (ignore multi-word/empty node decimals)
-        word_count = sum(1 for token in sent if isinstance(token["id"], int))
+        word_count = sum(
+            1
+            for token in sent
+            if isinstance(token["id"], int) and token["upos"] != "PUNCT"
+        )
         if word_count > min_words and (max_words is None or word_count <= max_words):
             valid_sentences.append(sent)
 
@@ -161,8 +165,8 @@ def create_custom_dataset(
 
 
 if __name__ == "__main__":
-    TREEBANKS_PATH = Path("ud-treebanks-v2.18")
-    SAMPLE_TREEBANK_PATH = Path("ud-treebanks-v2.18-samples")
+    TREEBANKS_PATH = Path("ud-treebanks-v2.19")
+    SAMPLE_TREEBANK_PATH = Path("ud-treebanks-v2.19-samples")
     os.makedirs(SAMPLE_TREEBANK_PATH, exist_ok=True)
 
     MIN_WORDS = 8

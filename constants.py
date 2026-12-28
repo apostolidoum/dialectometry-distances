@@ -186,6 +186,9 @@ LANGUAGE_CODES = {
     "UD_Yoruba": "yo",
     "UD_Yupik": "ess",
     "UD_Zaar": "say",
+    # added for v2.19
+    "UD_Old_Georgian": "oge",
+    "UD_Tangut": "txg",
 }
 
 REVERSED_CODES = {v: k for k, v in LANGUAGE_CODES.items()}

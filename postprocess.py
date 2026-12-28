@@ -46,8 +46,8 @@ def fix_empty_fields_robust(source_treebanks_path, target_treebanks_path):
 
 
 if __name__ == "__main__":
-    SOURCE_PATH = "ud-treebanks-v2.18-samples-romanized"
-    TARGET_PATH = "ud-treebanks-v2.18-samples-romanized-clean"
+    SOURCE_PATH = "ud-treebanks-v2.19-samples-romanized"
+    TARGET_PATH = "ud-treebanks-v2.19-samples-romanized-clean"
 
     # SOURCE_PATH = "pud-split-romanized"
     # TARGET_PATH = "pud-split-romanized-clean"
